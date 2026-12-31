@@ -1,0 +1,4 @@
+/bin/
+/dashboard/activity.jsonl
+__pycache__/
+*.pyc

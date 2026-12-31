@@ -1,0 +1,48 @@
+{"time":"2026-12-31T12:21:35.709Z","pid":37,"module":"system","action":"RUN_START","status":"info","detail":"all"}
+{"time":"2026-12-31T12:21:35.710Z","pid":37,"module":"process","action":"START","status":"info","detail":"Parent PID=37; starting child"}
+{"time":"2026-12-31T12:21:35.710Z","pid":38,"module":"process","action":"CHILD_RUNNING","status":"info","detail":"Child PID=38; parent PID=37"}
+{"time":"2026-12-31T12:21:35.710Z","pid":38,"module":"process","action":"CHILD_EXIT","status":"ok","detail":"Child exits with status 0"}
+{"time":"2026-12-31T12:21:35.710Z","pid":37,"module":"process","action":"PASS","status":"ok","detail":"Child PID=38 reaped with waitpid; exit status 0"}
+{"time":"2026-12-31T12:21:35.710Z","pid":37,"module":"pipe","action":"CREATE","status":"info","detail":"Unnamed pipe created with pipe()"}
+{"time":"2026-12-31T12:21:35.711Z","pid":37,"module":"pipe","action":"SEND","status":"info","detail":"Hello, Process B!"}
+{"time":"2026-12-31T12:21:35.711Z","pid":39,"module":"pipe","action":"RECEIVE","status":"ok","detail":"Hello, Process B!"}
+{"time":"2026-12-31T12:21:35.711Z","pid":37,"module":"pipe","action":"PASS","status":"ok","detail":"Exact message verified in child; pipe ends closed"}
+{"time":"2026-12-31T12:21:35.711Z","pid":37,"module":"shared","action":"CREATE_SHM","status":"info","detail":"shmid=0; 4 bytes"}
+{"time":"2026-12-31T12:21:35.712Z","pid":37,"module":"shared","action":"WRITE","status":"info","detail":"value=100"}
+{"time":"2026-12-31T12:21:35.712Z","pid":40,"module":"shared","action":"READ","status":"ok","detail":"value=100"}
+{"time":"2026-12-31T12:21:35.712Z","pid":37,"module":"shared","action":"UPDATE","status":"info","detail":"value=200"}
+{"time":"2026-12-31T12:21:35.712Z","pid":40,"module":"shared","action":"READ","status":"ok","detail":"value=200"}
+{"time":"2026-12-31T12:21:35.712Z","pid":37,"module":"shared","action":"PASS","status":"ok","detail":"Both values verified; shared segment removed"}
+{"time":"2026-12-31T12:21:35.712Z","pid":37,"module":"queue","action":"CREATE_QUEUE","status":"info","detail":"msqid=0; mode 0600; message type 1"}
+{"time":"2026-12-31T12:21:35.712Z","pid":37,"module":"queue","action":"ENQUEUE","status":"info","detail":"Hello"}
+{"time":"2026-12-31T12:21:35.712Z","pid":37,"module":"queue","action":"ENQUEUE","status":"info","detail":"How are you?"}
+{"time":"2026-12-31T12:21:35.712Z","pid":37,"module":"queue","action":"ENQUEUE","status":"info","detail":"Task completed"}
+{"time":"2026-12-31T12:21:35.712Z","pid":37,"module":"queue","action":"PENDING","status":"info","detail":"pending=3"}
+{"time":"2026-12-31T12:21:35.713Z","pid":41,"module":"queue","action":"DEQUEUE","status":"ok","detail":"Hello"}
+{"time":"2026-12-31T12:21:35.713Z","pid":41,"module":"queue","action":"DEQUEUE","status":"ok","detail":"How are you?"}
+{"time":"2026-12-31T12:21:35.713Z","pid":41,"module":"queue","action":"DEQUEUE","status":"ok","detail":"Task completed"}
+{"time":"2026-12-31T12:21:35.713Z","pid":37,"module":"queue","action":"PENDING","status":"ok","detail":"pending=0"}
+{"time":"2026-12-31T12:21:35.713Z","pid":37,"module":"queue","action":"PASS","status":"ok","detail":"FIFO order verified; queue removed"}
+{"time":"2026-12-31T12:21:35.713Z","pid":37,"module":"semaphore","action":"CREATE_SEM","status":"info","detail":"semid=0; shmid=1; initial semaphore value=1"}
+{"time":"2026-12-31T12:21:35.713Z","pid":37,"module":"semaphore","action":"ACQUIRE","status":"info","detail":"Parent entered critical section; semaphore=0"}
+{"time":"2026-12-31T12:21:35.713Z","pid":37,"module":"semaphore","action":"UPDATE","status":"info","detail":"Shared resource=1"}
+{"time":"2026-12-31T12:21:35.713Z","pid":42,"module":"semaphore","action":"REQUEST","status":"wait","detail":"Child requests resource; semop(-1)"}
+{"time":"2026-12-31T12:21:35.723Z","pid":37,"module":"semaphore","action":"BLOCKED","status":"wait","detail":"Kernel GETNCNT=1: child is waiting"}
+{"time":"2026-12-31T12:21:36.324Z","pid":37,"module":"semaphore","action":"RELEASE","status":"info","detail":"Parent leaving critical section; semop(+1) follows"}
+{"time":"2026-12-31T12:21:36.324Z","pid":42,"module":"semaphore","action":"ACQUIRE","status":"ok","detail":"Child entered critical section"}
+{"time":"2026-12-31T12:21:36.324Z","pid":42,"module":"semaphore","action":"UPDATE","status":"ok","detail":"Shared resource=2"}
+{"time":"2026-12-31T12:21:36.324Z","pid":42,"module":"semaphore","action":"RELEASE","status":"ok","detail":"Child leaving critical section"}
+{"time":"2026-12-31T12:21:36.325Z","pid":37,"module":"semaphore","action":"PASS","status":"ok","detail":"Blocking verified; final resource=2; objects removed"}
+{"time":"2026-12-31T12:21:36.325Z","pid":37,"module":"race","action":"CREATE","status":"info","detail":"shmid=2; semid=1; two workers increment once each"}
+{"time":"2026-12-31T12:21:36.325Z","pid":37,"module":"race","action":"UNLOCKED_START","status":"info","detail":"Expected final counter=2; no lock around read-modify-write"}
+{"time":"2026-12-31T12:21:36.325Z","pid":44,"module":"race","action":"READ_SNAPSHOT","status":"info","detail":"Worker B read 0"}
+{"time":"2026-12-31T12:21:36.325Z","pid":43,"module":"race","action":"READ_SNAPSHOT","status":"info","detail":"Worker A read 0"}
+{"time":"2026-12-31T12:21:36.326Z","pid":43,"module":"race","action":"UNLOCKED_WRITE","status":"info","detail":"Worker A wrote 1"}
+{"time":"2026-12-31T12:21:36.326Z","pid":44,"module":"race","action":"UNLOCKED_WRITE","status":"info","detail":"Worker B wrote 1"}
+{"time":"2026-12-31T12:21:36.326Z","pid":37,"module":"race","action":"UNLOCKED_RESULT","status":"warn","detail":"expected=2 actual=1; lost update reproduced"}
+{"time":"2026-12-31T12:21:36.326Z","pid":37,"module":"race","action":"LOCKED_START","status":"info","detail":"Same two increments protected by semaphore"}
+{"time":"2026-12-31T12:21:36.359Z","pid":45,"module":"race","action":"LOCKED_WRITE","status":"ok","detail":"Worker A changed 0 to 1"}
+{"time":"2026-12-31T12:21:36.389Z","pid":46,"module":"race","action":"LOCKED_WRITE","status":"ok","detail":"Worker B changed 1 to 2"}
+{"time":"2026-12-31T12:21:36.390Z","pid":37,"module":"race","action":"LOCKED_RESULT","status":"ok","detail":"expected=2 actual=2; no lost update"}
+{"time":"2026-12-31T12:21:36.390Z","pid":37,"module":"race","action":"PASS","status":"ok","detail":"Lost update reproduced and prevented; IPC objects removed"}
+{"time":"2026-12-31T12:21:36.390Z","pid":37,"module":"system","action":"RUN_COMPLETE","status":"ok","detail":"All requested checks passed"}

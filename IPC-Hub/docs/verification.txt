@@ -1,0 +1,90 @@
+IPC Hub verification
+Environment:
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+gcc (Debian 14.2.0-19) 14.2.0
+GNU Make 4.4.1
+
+rm -rf bin dashboard/activity.jsonl
+mkdir -p bin
+gcc -Iinclude -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror src/common.c src/main.c src/message_queue.c src/pipes.c src/process.c src/race_condition.c src/semaphore.c src/shared_memory.c -o bin/ipc_hub
+
+./bin/ipc_hub all
+[system   ] PID 37      RUN_START          all
+[process  ] PID 37      START              Parent PID=37; starting child
+[process  ] PID 38      CHILD_RUNNING      Child PID=38; parent PID=37
+[process  ] PID 38      CHILD_EXIT         Child exits with status 0
+[process  ] PID 37      PASS               Child PID=38 reaped with waitpid; exit status 0
+[pipe     ] PID 37      CREATE             Unnamed pipe created with pipe()
+[pipe     ] PID 37      SEND               Hello, Process B!
+[pipe     ] PID 39      RECEIVE            Hello, Process B!
+[pipe     ] PID 37      PASS               Exact message verified in child; pipe ends closed
+[shared   ] PID 37      CREATE_SHM         shmid=0; 4 bytes
+[shared   ] PID 37      WRITE              value=100
+[shared   ] PID 40      READ               value=100
+[shared   ] PID 37      UPDATE             value=200
+[shared   ] PID 40      READ               value=200
+[shared   ] PID 37      PASS               Both values verified; shared segment removed
+[queue    ] PID 37      CREATE_QUEUE       msqid=0; mode 0600; message type 1
+[queue    ] PID 37      ENQUEUE            Hello
+[queue    ] PID 37      ENQUEUE            How are you?
+[queue    ] PID 37      ENQUEUE            Task completed
+[queue    ] PID 37      PENDING            pending=3
+[queue    ] PID 41      DEQUEUE            Hello
+[queue    ] PID 41      DEQUEUE            How are you?
+[queue    ] PID 41      DEQUEUE            Task completed
+[queue    ] PID 37      PENDING            pending=0
+[queue    ] PID 37      PASS               FIFO order verified; queue removed
+[semaphore] PID 37      CREATE_SEM         semid=0; shmid=1; initial semaphore value=1
+[semaphore] PID 37      ACQUIRE            Parent entered critical section; semaphore=0
+[semaphore] PID 37      UPDATE             Shared resource=1
+[semaphore] PID 42      REQUEST            Child requests resource; semop(-1)
+[semaphore] PID 37      BLOCKED            Kernel GETNCNT=1: child is waiting
+[semaphore] PID 37      RELEASE            Parent leaving critical section; semop(+1) follows
+[semaphore] PID 42      ACQUIRE            Child entered critical section
+[semaphore] PID 42      UPDATE             Shared resource=2
+[semaphore] PID 42      RELEASE            Child leaving critical section
+[semaphore] PID 37      PASS               Blocking verified; final resource=2; objects removed
+[race     ] PID 37      CREATE             shmid=2; semid=1; two workers increment once each
+[race     ] PID 37      UNLOCKED_START     Expected final counter=2; no lock around read-modify-write
+[race     ] PID 44      READ_SNAPSHOT      Worker B read 0
+[race     ] PID 43      READ_SNAPSHOT      Worker A read 0
+[race     ] PID 43      UNLOCKED_WRITE     Worker A wrote 1
+[race     ] PID 44      UNLOCKED_WRITE     Worker B wrote 1
+[race     ] PID 37      UNLOCKED_RESULT    expected=2 actual=1; lost update reproduced
+[race     ] PID 37      LOCKED_START       Same two increments protected by semaphore
+[race     ] PID 45      LOCKED_WRITE       Worker A changed 0 to 1
+[race     ] PID 46      LOCKED_WRITE       Worker B changed 1 to 2
+[race     ] PID 37      LOCKED_RESULT      expected=2 actual=2; no lost update
+[race     ] PID 37      PASS               Lost update reproduced and prevented; IPC objects removed
+[system   ] PID 37      RUN_COMPLETE       All requested checks passed
+
+python3 tests/test_ipc.py
+PASS: all six demonstrations report PASS
+PASS: fork creates a distinct child PID
+PASS: pipe default payload and separate receiver
+PASS: shared memory initial and updated values
+PASS: queue pending count and FIFO payloads
+PASS: kernel confirms waiting child before parent releases
+PASS: deterministic race result: unlocked=1, locked=2
+PASS: shmid objects removed after run
+PASS: msqid objects removed after run
+PASS: semid objects removed after run
+PASS: custom pipe payload survives JSON encoding
+PASS: custom signed integer values
+PASS: ten custom messages retrieved in FIFO order
+PASS: boundary message of 200 bytes
+PASS: invalid input rejected with exit code 2
+PASS: race comparison repeatable across three additional runs
+
+16/16 checks passed.
+
+JavaScript syntax check passed.
+HTTP check: index.html -> 200
+HTTP check: style.css -> 200
+HTTP check: script.js -> 200
+HTTP check: activity.jsonl -> 200
+HTTP log parsed: 48 real events.
+JavaScript mock-DOM test passed: counters, race results and mechanism filtering from real log.
+Chromium browser launch unavailable (browser executable missing); visual rendering not verified.

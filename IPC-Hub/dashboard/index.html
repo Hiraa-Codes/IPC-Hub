@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPC Hub | Linux process monitor</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="mark" aria-hidden="true">⇄</span><div>IPC Hub<small>Linux process monitor</small></div></div>
+  <nav aria-label="Dashboard navigation">
+    <a href="#overview" class="nav-link active">Overview</a>
+    <a href="#mechanisms" class="nav-link">IPC mechanisms</a>
+    <a href="#race" class="nav-link">Synchronization</a>
+    <a href="#activity" class="nav-link">Activity log</a>
+  </nav>
+  <div class="side-bottom"><span>Read-only viewer</span><p>Run demonstrations in the terminal. This page never executes commands.</p></div>
+</aside>
+<main>
+  <header id="overview">
+    <div><div class="eyebrow">OPERATING SYSTEMS LAB · OS-A-07</div><h1>IPC activity overview</h1><p class="muted">Real Linux system call events, recorded by the C engine.</p></div>
+    <div class="connection"><span id="indicator" class="dot"></span><span id="connection">Checking log…</span></div>
+  </header>
+  <div class="banner" id="runBanner"><div><strong id="runTitle">Waiting for a run</strong><span id="runDetail">Run <code>make run</code> from the project folder.</span></div><span id="runTime"></span></div>
+  <section class="stats" aria-label="Run statistics">
+    <article><span>Observed processes</span><strong id="pids">0</strong><small>Unique PIDs in this log</small></article>
+    <article><span>Messages sent</span><strong id="sent">0</strong><small>Pipe + message queue</small></article>
+    <article><span>Messages received</span><strong id="received">0</strong><small>Pipe + message queue</small></article>
+    <article><span>Demonstrations passed</span><strong id="passed">0<span class="denom">/6</span></strong><small>Including process and race</small></article>
+  </section>
+  <section id="mechanisms">
+    <div class="section-head"><div><h2>IPC mechanisms</h2><p>Latest recorded result for each mechanism.</p></div><span class="muted">System V IPC + POSIX processes</span></div>
+    <div class="mechanism-grid" id="mechanismGrid"></div>
+  </section>
+  <section id="race">
+    <div class="section-head"><div><h2>Race condition comparison</h2><p>Two processes increment the same shared counter.</p></div><span class="muted">Expected: 2</span></div>
+    <div class="race-grid">
+      <article class="race-card"><div><span class="pill warning">Unlocked</span><h3>Without semaphore</h3><p>Forced overlapping read-modify-write operations.</p></div><strong id="unlockedValue">—</strong><div class="track"><div id="unlockedBar" class="bar amber"></div></div><small id="unlockedNote">No result recorded</small></article>
+      <article class="race-card"><div><span class="pill success">Locked</span><h3>With semaphore</h3><p>Only one worker enters the critical section at a time.</p></div><strong id="lockedValue">—</strong><div class="track"><div id="lockedBar" class="bar green"></div></div><small id="lockedNote">No result recorded</small></article>
+    </div>
+  </section>
+  <section id="activity">
+    <div class="section-head"><div><h2>Activity log</h2><p>Chronological events from the most recent terminal run.</p></div><div class="controls"><label for="filter">Mechanism</label><select id="filter"><option value="all">All events</option><option value="system">System</option><option value="process">Process</option><option value="pipe">Pipe</option><option value="shared">Shared memory</option><option value="queue">Message queue</option><option value="semaphore">Semaphore</option><option value="race">Race condition</option></select></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Time (local)</th><th>PID</th><th>Module</th><th>Event</th><th>Details</th><th>Status</th></tr></thead><tbody id="activityRows"></tbody></table><div id="empty" class="empty">No activity yet. Run <code>make run</code> in your terminal.</div></div>
+    <div class="foot"><span id="eventCount">0 events</span><span>Refreshes every 1 second · no external services</span></div>
+  </section>
+</main>
+</body>
+</html>
